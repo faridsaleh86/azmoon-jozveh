@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آزمون جامع جزوه آموزشی +Ma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #9e1b32;
+      --primary-dark: #6e1021;
+      --primary-light: #fdf2f4;
+      --accent: #f4c542;
+      --accent-dark: #d9a416;
+      --bg: #f8f4f5;
+      --card: #ffffff;
+      --text: #23181a;
+      --muted: #6b585c;
+      --success: #1b7f4b;
+      --success-bg: #eaf7f0;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --border: #eadcdf;
+      --shadow: 0 12px 32px rgba(110, 16, 33, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(160deg, #fdf2f4 0%, #f5ecee 50%, #fbf7eb 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 40px;
+      line-height: 1.7;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 22px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.35rem;
+      padding: 6px 14px;
+      border-radius: 12px;
+      letter-spacing: 0.5px;
+      direction: ltr;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .header-text h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .header-text p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      direction: ltr;
+    }
+
+    .timer-badge.warning {
+      background: #b42318;
+      border-color: #fda29b;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px 24px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Start Screen */
+    .intro-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .intro-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .info-box {
+      background: var(--primary-light);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .info-box .val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .info-box .lbl {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+
+    .required-star {
+      color: var(--danger);
+    }
+
+    .form-group input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .form-group input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(158, 27, 50, 0.12);
+    }
+
+    .rules-box {
+      background: #fffbeb;
+      border: 1px solid #f5dfa0;
+      border-right: 4px solid var(--accent-dark);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 0.88rem;
+      color: #5c4607;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(158, 27, 50, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(158, 27, 50, 0.28);
+    }
+
+    .btn-secondary {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #f6e4e8;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Quiz Screen */
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #f0e3e6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .stage-tag {
+      display: inline-block;
+      background: #fff6d9;
+      color: #8a6400;
+      border: 1px solid #f2d57c;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.8;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 20px;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-size: 0.95rem;
+    }
+
+    .option:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 2px rgba(158, 27, 50, 0.12);
+    }
+
+    .option-badge {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f3e8ea;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .option.selected .option-badge {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Result Screen */
+    .result-hero {
+      text-align: center;
+      padding: 10px 0 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .score-circle {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: conic-gradient(var(--primary) calc(var(--pct) * 1%), #f1e3e6 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-inner {
+      width: 102px;
+      height: 102px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-inner strong {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+
+    .score-inner span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .status-pass {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #b8e6cd;
+    }
+
+    .status-fail {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #f6c7c3;
+    }
+
+    .email-status {
+      margin: 14px 0 18px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .email-status.ok {
+      background: var(--success-bg);
+      border-color: #b8e6cd;
+      color: var(--success);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--danger);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: #fcfafb;
+    }
+
+    .review-q {
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 6px;
+    }
+
+    .review-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .note-box {
+      margin-top: 8px;
+      padding: 9px 12px;
+      background: #fffbeb;
+      border: 1px solid #f5dfa0;
+      border-radius: 10px;
+      color: #5c4607;
+      font-size: 0.85rem;
+    }
+
+    .all-correct-box {
+      background: var(--success-bg);
+      border: 1px solid #b8e6cd;
+      color: var(--success);
+      padding: 18px;
+      border-radius: 14px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 20px 16px;
+      }
+      .header {
+        padding: 18px 16px;
+      }
+      .question-text {
+        font-size: 1rem;
+      }
+      .nav-actions .btn {
+        flex: 1 1 45%;
+        padding: 11px 14px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo"><span>+</span>Ma</div>
+        <div class="header-text">
+          <h1>آزمون جامع جزوه آموزشی</h1>
+          <p>اهمیت آموزش، تغییر الگوهای ذهنی و ارکان اصلی موفقیت</p>
+        </div>
+      </div>
+      <div id="timerBadge" class="timer-badge">⏱ <span id="timerText">20:00</span></div>
+    </header>
+
+    <!-- Start Screen -->
+    <section id="startScreen" class="card">
+      <h2 class="intro-title">به آزمون نکات کلیدی جزوه آموزشی خوش آمدید</h2>
+      <p class="intro-desc">
+        این آزمون شامل ۲۰ سؤال چهارگزینه‌ای از مهم‌ترین نکات هر سه مرحله جزوه آموزشی است. ترتیب سؤالات و گزینه‌ها در هر بار شروع به صورت تصادفی تغییر می‌کند.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="val">۲۰</div>
+          <div class="lbl">تعداد سؤالات</div>
+        </div>
+        <div class="info-box">
+          <div class="val">۲۰ دقیقه</div>
+          <div class="lbl">زمان آزمون</div>
+        </div>
+        <div class="info-box">
+          <div class="val">۱۸ از ۲۰</div>
+          <div class="lbl">حد نصاب قبولی (۹۰٪)</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="studentName">نام و نام خانوادگی <span class="required-star">*</span></label>
+        <input type="text" id="studentName" placeholder="نام و نام خانوادگی خود را وارد کنید..." autocomplete="name" />
+      </div>
+
+      <div class="rules-box">
+        • وارد کردن نام و نام خانوادگی برای فعال شدن دکمه شروع آزمون الزامی است.<br />
+        • ترتیب سؤالات و گزینه‌ها هر بار به صورت تصادفی چیده می‌شود.<br />
+        • پس از پایان ۲۰ دقیقه، آزمون به صورت خودکار بسته شده و نمره تا همان لحظه محاسبه می‌شود.<br />
+        • نکات آموزشی مربوط به پاسخ‌های غلط پس از پایان آزمون نمایش داده می‌شوند.<br />
+        • نتیجه آزمون به ایمیل <strong>fffff6745@gmail.com</strong> ارسال خواهد شد.
+      </div>
+
+      <button id="startBtn" class="btn btn-primary btn-block" disabled>شروع آزمون</button>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="quizScreen" class="card hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressLabel">سؤال ۱ از ۲۰</span>
+          <span id="answeredLabel">پاسخ داده شده: ۰</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="stageTag" class="stage-tag">مرحله اول</div>
+      <div id="questionText" class="question-text"></div>
+      <div id="optionsContainer" class="options"></div>
+
+      <div class="nav-actions">
+        <button id="prevBtn" class="btn btn-secondary">سؤال قبلی</button>
+        <button id="nextBtn" class="btn btn-primary">سؤال بعدی</button>
+        <button id="finishBtn" class="btn btn-primary hidden">ثبت نهایی و مشاهده نتیجه</button>
+      </div>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="resultScreen" class="card hidden">
+      <div class="result-hero">
+        <div id="scoreCircle" class="score-circle" style="--pct: 0;">
+          <div class="score-inner">
+            <strong id="scorePercent">0%</strong>
+            <span id="scoreFraction">0 از 20</span>
+          </div>
+        </div>
+        <div id="statusBadge" class="status-badge status-pass">قبول</div>
+        <h2 id="resultGreeting" style="font-size:1.15rem; margin-bottom:4px;"></h2>
+        <p id="resultSummary" style="color:var(--muted); font-size:0.9rem;"></p>
+      </div>
+
+      <div id="emailStatus" class="email-status">در حال ارسال نتیجه آزمون به ایمیل fffff6745@gmail.com ...</div>
+
+      <div id="emailFallbackWrap" class="hidden" style="margin-bottom: 18px;">
+        <a id="mailtoLink" class="btn btn-secondary btn-block" style="text-decoration:none;">ارسال دستی نتیجه از طریق برنامه ایمیل</a>
+      </div>
+
+      <h3 style="font-size:1rem; color:var(--primary-dark); margin-bottom:8px;">نکات آموزشی پاسخ‌های غلط و بی‌پاسخ</h3>
+      <div id="reviewList" class="review-list"></div>
+
+      <div class="nav-actions" style="margin-top: 20px;">
+        <button id="restartBtn" class="btn btn-primary btn-block">بازگشت به صفحه شروع</button>
+      </div>
+    </section>
+
+    <div class="footer-note">آزمون تعاملی بر اساس جزوه آموزشی +Ma • قابل اجرا روی گوشی و کامپیوتر</div>
+  </div>
+
+  <script>
+    const TARGET_EMAIL = "fffff6745@gmail.com";
+    const PASS_SCORE = 18;
+    const TOTAL_SECONDS = 20 * 60;
+
+    const QUESTIONS = [
+      {
+        stage: "مرحله اول: اهمیت آموزش",
+        q: "طبق جزوه، یادگیری همواره از چه دو روشی امکان‌پذیر است و مسیر سریع‌تر کدام است؟",
+        options: [
+          "آزمون و خطا و مطالعه کتاب؛ آزمون و خطا سریع‌تر است",
+          "آزمون و خطا و آموزش دیدن از استاد یا مربی؛ آموزش دیدن از استاد یا مربی مستقیم و سریع‌تر است",
+          "تجربه شخصی و تقلید از همکاران؛ تجربه شخصی سریع‌تر است",
+          "مشورت با دوستان و آزمون و خطا؛ هر دو سرعت یکسانی دارند"
+        ],
+        answer: 1,
+        note: "یادگیری از دو روش «آزمون و خطا» (پرپیچ‌وخم و زمان‌بر) و «آموزش دیدن از استاد یا مربی» (مستقیم و سریع‌تر) انجام می‌شود."
+      },
+      {
+        stage: "مرحله اول: اهمیت آموزش",
+        q: "مهم‌ترین عامل موفقیت در این تجارت چیست و چگونه به دست می‌آید؟",
+        options: [
+          "نبوغ ذاتی که در خانواده منتقل می‌شود",
+          "استعداد خاص در فروش که نیاز به تمرین ندارد",
+          "داشتن مهارت که فقط از طریق تکرار و تمرین آموزش‌ها به دست می‌آید",
+          "سرمایه اولیه بالا و داشتن ارتباطات گسترده"
+        ],
+        answer: 2,
+        note: "عامل موفقیت در این تجارت نبوغ و استعداد نیست، بلکه داشتن مهارت است؛ و مهارت فقط با تکرار و تمرین آموزش‌ها به دست می‌آید."
+      },
+      {
+        stage: "مرحله اول: اهمیت آموزش",
+        q: "طبق جزوه، اگر آموزش در بخشی از سازمان متوقف شود چه اتفاقی می‌افتد؟",
+        options: [
+          "فروش سازمان به طور موقت افزایش می‌یابد",
+          "از همان جا ریزش آغاز خواهد شد",
+          "سرعت رشد سازمان ثابت می‌ماند",
+          "نیازی به مداخله بالاسری نیست"
+        ],
+        answer: 1,
+        note: "آموزش شریان حیاتی سازمان است و هر جایی که آموزش متوقف شود، از همان جا ریزش آغاز خواهد شد."
+      },
+      {
+        stage: "مرحله اول: تصاعد و اهرم",
+        q: "در مثال تصاعد (دو برابر شدن حقوق هر روز از ۱ تومان)، از چه روزی به بعد حقوق روزانه از ۱ میلیون تومان فراتر می‌رود؟",
+        options: [
+          "روز دهم",
+          "روز پانزدهم",
+          "روز بیست‌ویکم به بعد",
+          "روز بیست‌ونهم"
+        ],
+        answer: 2,
+        note: "در روز ۲۰ حقوق ۵۲۴,۲۸۸ تومان است و از روز ۲۱ به بعد از ۱ میلیون تومان فراتر می‌رود (مجموع ۳۰ روز بیش از ۱ میلیارد تومان)."
+      },
+      {
+        stage: "مرحله اول: تصاعد و اهرم",
+        q: "مهم‌ترین دارایی ما در این تجارت چیست و اهرم به چه معناست؟",
+        options: [
+          "پول نقد؛ استفاده از وام بانکی",
+          "زمان؛ استفاده از ۱٪ انرژی ۱۰۰۰ نفر به جای ۱۰۰٪ انرژی یک نفر",
+          "مکان فیزیکی؛ اجاره دفتر بزرگ‌تر",
+          "تبلیغات؛ پرداخت هزینه به رسانه‌ها"
+        ],
+        answer: 1,
+        note: "مهم‌ترین دارایی ما زمان است و طبق گفته جان پل گتی، اهرم یعنی استفاده از ۱٪ انرژی ۱۰۰۰ نفر به جای ۱۰۰٪ انرژی یک نفر."
+      },
+      {
+        stage: "مرحله دوم: الگوهای ذهنی",
+        q: "معنای اصلی «تغییر الگوهای ذهنی (پارادایم شیفت)» در جزوه چیست؟",
+        options: [
+          "تکرار همان افکار و عملکردهای قبلی با انرژی بیشتر",
+          "تغییر چارچوب‌های فکری برای ساختن آینده و سرنوشت متفاوت",
+          "حفظ تفکر سنتی و حقوق کارمندی در کنار کار جدید",
+          "انتظار برای تغییر شرایط اقتصادی جامعه"
+        ],
+        answer: 1,
+        note: "زندگی امروز حاصل تفکرات و عملکردهای دیروز است؛ تکرار همان افکار و عملکردها همان نتیجه قبلی را می‌دهد."
+      },
+      {
+        stage: "مرحله دوم: تشکیل سازمان",
+        q: "در مورد «نگرش» و انتقال آن در سازمان کدام گزینه صحیح است؟",
+        options: [
+          "نگرش مثبت سریع‌تر از نگرش منفی منتشر می‌شود",
+          "نگرش فرد تأثیری بر بزرگی سازمان او ندارد",
+          "نگرش مسری است و نگرش‌های منفی بسیار سریع‌تر از مثبت منتشر می‌شوند",
+          "نگرش فقط در جلسات رسمی منتقل می‌شود"
+        ],
+        answer: 2,
+        note: "نگرش بالاسری به مجموعه منتقل می‌شود و نگرش‌های منفی بسیار سریع‌تر از نگرش‌های مثبت منتشر می‌شوند."
+      },
+      {
+        stage: "مرحله دوم: تشکیل سازمان",
+        q: "تفاوت «دایره نفوذ» و «حلقه تأثیرگذاری» چیست؟",
+        options: [
+          "دایره نفوذ شامل ۵ نفری است که بیشترین ارتباط را داریم؛ حلقه تأثیرگذاری شامل غریبه‌هاست",
+          "دایره نفوذ کسانی هستند که به ما اعتماد کامل دارند و از ما مشورت می‌گیرند؛ حلقه تأثیرگذاری ۵ نفری هستند که بیشترین ارتباط را با آن‌ها داریم",
+          "هر دو دقیقاً به معنای افراد خانواده هستند",
+          "دایره نفوذ فقط شامل بالاسری‌هاست"
+        ],
+        answer: 1,
+        note: "دایره نفوذ کسانی هستند که به ما اعتماد کامل دارند و از ما راهنمایی می‌گیرند؛ حلقه تأثیرگذاری ۵ نفری هستند که بیشترین ارتباط را با آن‌ها داریم."
+      },
+      {
+        stage: "مرحله دوم: تشکیل سازمان",
+        q: "طبق جزوه، در مقایسه افراد «نادان»، «عاقل» و «باهوش»، انسان باهوش چه ویژگی دارد؟",
+        options: [
+          "از اشتباهاتش درس نمی‌گیرد و دوباره تکرار می‌کند",
+          "فقط از اشتباهات خودش درس می‌گیرد و تکرار نمی‌کند",
+          "از تجربیات دیگران استفاده می‌کند و اشتباه را خودش تجربه نمی‌کند",
+          "اصلاً وارد هیچ کاری نمی‌شود تا اشتباه نکند"
+        ],
+        answer: 2,
+        note: "نادان از اشتباهش درس نمی‌گیرد، عاقل از اشتباه خودش درس می‌گیرد و باهوش از تجربیات دیگران استفاده می‌کند."
+      },
+      {
+        stage: "مرحله دوم: تشکیل سازمان",
+        q: "نسبت بخش ذهنی (فکر) به بخش فیزیکی در این تجارت و معنای آن چیست؟",
+        options: [
+          "۵۰٪ ذهنی و ۵۰٪ فیزیکی",
+          "۱۰٪ ذهنی و ۹۰٪ فیزیکی؛ یعنی ۲۴ ساعته باید درگیر کار فیزیکی بود",
+          "۹۰٪ ذهنی و ۱۰٪ فیزیکی؛ یعنی ۲۴ ساعته به تجارت فکر کنید ولی لازم نیست ۲۴ ساعته درگیر باشید",
+          "۷۰٪ ذهنی و ۳۰٪ فیزیکی"
+        ],
+        answer: 2,
+        note: "۹۰٪ این تجارت ذهنی و ۱۰٪ فیزیکی است؛ بنابراین باید ۲۴ ساعته از وضعیت سازمان مطلع باشید و به آن فکر کنید."
+      },
+      {
+        stage: "مرحله سوم: هدف",
+        q: "کامل‌ترین تعریف هدف در جزوه چیست و معیار تشخیص «هدف» از «هوس» کدام است؟",
+        options: [
+          "رویای بدون زمان‌بندی؛ نوشتن ۱ دلیل کافی است",
+          "رویای زمان‌بندی و برنامه‌ریزی شده؛ آوردن ۷ دلیل برای رسیدن به آن",
+          "آرزوی مالی بدون برنامه؛ آوردن ۳ دلیل",
+          "هر چیزی که در ذهن باشد؛ نیازی به مکتوب کردن نیست"
+        ],
+        answer: 1,
+        note: "هدف یک رویای زمان‌بندی شده و برنامه‌ریزی شده است و اگر برای آن ۷ دلیل بیاورید هدف شماست، وگرنه هوس است."
+      },
+      {
+        stage: "مرحله سوم: تعهد",
+        q: "کدام نوع تعهد در جزوه ارزشمندتر معرفی شده است؟",
+        options: [
+          "تعهد بیرونی که از سر اجبار است",
+          "تعهد درونی که فرد به صورت کاملاً اختیاری خود را ملزم به انجام آن می‌داند",
+          "تعهد مقطعی هنگام ثبت‌نام",
+          "تعهدی که فقط در جمع بیان شود"
+        ],
+        answer: 1,
+        note: "تعهد درونی (اختیاری) ارزشمند است، برخلاف تعهد بیرونی که از سر اجبار انجام می‌شود."
+      },
+      {
+        stage: "مرحله سوم: لیست نفرات",
+        q: "هنگام نوشتن لیست نفرات (۱۰ تا ۵۰ نفر) با چه پیش‌فرض مهمی باید نام‌ها را انتخاب کرد؟",
+        options: [
+          "فقط افرادی که در شهرهای دیگر زندگی می‌کنند",
+          "قضاوت کردن افراد و انتخاب فقط افراد ثروتمند",
+          "بدون قضاوت، با این فرض که تلفن وجود ندارد و زیر ۲۴ ساعت حضوری می‌توان آن‌ها را ملاقات کرد",
+          "نوشتن فقط افرادی که قبلاً سابقه نتورک دارند"
+        ],
+        answer: 2,
+        note: "بدون قضاوت فرض کنید تلفن در دسترس نیست و ۱۰ تا ۵۰ نفر را که زیر ۲۴ ساعت حضوری قابل ملاقات هستند بنویسید."
+      },
+      {
+        stage: "مرحله سوم: دعوت",
+        q: "در کدام‌یک از شرایط زیر به هیچ عنوان نباید پراسپکت را دعوت کرد؟",
+        options: [
+          "زمان‌هایی که فرد در آرامش و ثبات زندگی است",
+          "ترک زندگی زناشویی، از دست دادن عزیزان، ورشکستگی، مراسم ازدواج یا قصد سفر",
+          "هنگامی که فرد دنبال درآمد جانبی است",
+          "وقتی در حلقه تأثیرگذاری ما قرار دارد"
+        ],
+        answer: 1,
+        note: "در شرایط خاص مانند ترک زندگی زناشویی، جابه‌جایی منزل، فقدان عزیزان، ورشکستگی، ازدواج، سفر و عدم امکان پیگیری نباید دعوت کرد."
+      },
+      {
+        stage: "مرحله سوم: دعوت",
+        q: "در ابتدای کار دعوت از کدام نوع دید توصیه نمی‌شود و باید به زمانی بعد از کسب نتیجه موکول شود؟",
+        options: [
+          "دید روبه‌رو (دوستان نزدیک و هم‌سطح)",
+          "دید پایین به بالا (کسانی که همواره از آن‌ها مشورت می‌گیریم)",
+          "دید بالا به پایین (کسانی که از ما مشورت می‌گیرند)",
+          "همه موارد بالا در ابتدای کار ممنوع هستند"
+        ],
+        answer: 1,
+        note: "در ابتدای کار بهتر است افراد «دید پایین به بالا» را دعوت نکنید و آن را به بعد از ساختن رزومه و نتیجه موکول کنید."
+      },
+      {
+        stage: "مرحله سوم: معرفی (پرزنت)",
+        q: "زمان تحویل برگه فیدبک به پرزنتور و زمان حضور معرف در محل پرزنت چقدر است؟",
+        options: [
+          "برگه فیدبک موقع جلسه؛ حضور همزمان با پراسپکت",
+          "برگه فیدبک ۲۴ تا نهایتاً ۱۲ ساعت قبل؛ حضور حداقل نیم ساعت قبل از پرزنت",
+          "برگه فیدبک پس از پرزنت؛ حضور ۱۰ دقیقه بعد از شروع",
+          "نیازی به تحویل برگه فیدبک نیست"
+        ],
+        answer: 1,
+        note: "برگه فیدبک را ۲۴ یا نهایتاً ۱۲ ساعت قبل به پرزنتور بدهید و حداقل نیم ساعت قبل از پرزنت در محل حاضر باشید."
+      },
+      {
+        stage: "مرحله سوم: معرفی (پرزنت)",
+        q: "در طول مدت پرزنت، وظیفه معرف هنگام ورود پرزنتور و در ادامه جلسه چیست؟",
+        options: [
+          "ابتدا پرزنتور را معرفی کند و در طول جلسه به توضیحات او اضافه کند",
+          "ابتدا پراسپکت را معرفی کند و سپس پرزنتور را؛ و در طول پرزنت به هیچ وجه صحبت نکند",
+          "در صورت اشتباه پرزنتور سریعاً تذکر دهد",
+          "محل پرزنت را ترک کند تا پراسپکت راحت‌تر باشد"
+        ],
+        answer: 1,
+        note: "ابتدا پراسپکت و سپس پرزنتور معرفی می‌شود و در طول پرزنت حتی اگر پرزنتور اشتباه کرد، معرف نباید صحبت یا واکنش نشان دهد."
+      },
+      {
+        stage: "مرحله سوم: پیگیری",
+        q: "زمان طلایی پیگیری از لحظه معرفی چقدر است؟",
+        options: [
+          "۱ تا ۲ هفته پس از معرفی",
+          "۱۲ تا ۲۴ ساعت پس از معرفی",
+          "یک ماه پس از معرفی",
+          "هر زمانی که پراسپکت خودش تماس گرفت"
+        ],
+        answer: 1,
+        note: "از لحظه معرفی ۱۲ تا ۲۴ ساعت زمان طلایی پیگیری است؛ بعد از آن احتمال فراموش شدن بسیار زیاد است."
+      },
+      {
+        stage: "مرحله سوم: پیگیری",
+        q: "بهترین مکان و روش پیگیری کدام است؟",
+        options: [
+          "پیگیری تلفنی در منزل پراسپکت",
+          "حضوری، غافلگیرانه، در محل معرفی یا مکانی که شما بر آن تسلط دارید و در حضور بالاسری",
+          "ارسال پیامک طولانی و توضیحات کامل در چت",
+          "پیگیری در حضور دوستان و خانواده پراسپکت"
+        ],
+        answer: 1,
+        note: "بهترین مکان، همان محل معرفی یا مکان تحت تسلط شماست؛ پیگیری باید حضوری، غافلگیرانه، توسط معرف و در حضور بالاسری و در تنهایی پراسپکت باشد."
+      },
+      {
+        stage: "مرحله سوم: مشورت و تکثیر",
+        q: "کدام جمله بیانگر اصل «مشورت» و اصل «آموزش و تکثیر» در جزوه است؟",
+        options: [
+          "مشورت و گزارش دادن یکی هستند؛ دایرکت‌ها به حرف شما گوش می‌دهند نه عمل شما",
+          "مشورت و گزارش دادن دو فاکتور مجزا هستند و باید قبل از انجام کار مشورت کرد؛ دایرکت‌ها همان کاری را تکرار می‌کنند که می‌بینند",
+          "فقط بعد از شکست باید گزارش داد و تکثیر فقط با جزوه انجام می‌شود",
+          "رفتار شما تأثیری بر عملکرد دایرکت‌هایتان ندارد"
+        ],
+        answer: 1,
+        note: "قبل از انجام هر کاری مشورت کنید (مجزا از گزارش دادن) و همیشه بپرسید: «آیا حاضرم دایرکت‌هایم دقیقاً مثل خودم باشند؟»"
+      }
+    ];
+
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+    let timerInterval = null;
+    let timeLeft = TOTAL_SECONDS;
+    let quizLocked = false;
+    let studentName = "";
+
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const timerBadge = document.getElementById("timerBadge");
+    const timerText = document.getElementById("timerText");
+    const studentNameInput = document.getElementById("studentName");
+
+    const startBtn = document.getElementById("startBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const finishBtn = document.getElementById("finishBtn");
+    const restartBtn = document.getElementById("restartBtn");
+
+    function toPersianNum(num) {
+      return String(num).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildRandomizedQuestions() {
+      const shuffledQs = shuffleArray(QUESTIONS);
+      return shuffledQs.map(q => {
+        const indexedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.answer
+        }));
+        const shuffledOptions = shuffleArray(indexedOptions);
+        return {
+          stage: q.stage,
+          q: q.q,
+          options: shuffledOptions.map(o => o.text),
+          answer: shuffledOptions.findIndex(o => o.isCorrect),
+          note: q.note
+        };
+      });
+    }
+
+    studentNameInput.addEventListener("input", () => {
+      startBtn.disabled = studentNameInput.value.trim().length === 0;
+    });
+
+    function startQuiz() {
+      studentName = studentNameInput.value.trim();
+      if (!studentName) return;
+
+      activeQuestions = buildRandomizedQuestions();
+      userAnswers = new Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+      quizLocked = false;
+
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+
+      clearInterval(timerInterval);
+      timeLeft = TOTAL_SECONDS;
+      timerText.textContent = formatTime(timeLeft);
+      timerBadge.classList.remove("warning");
+      timerBadge.style.display = "flex";
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        timerText.textContent = formatTime(Math.max(0, timeLeft));
+        if (timeLeft <= 60) {
+          timerBadge.classList.add("warning");
+        }
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          quizLocked = true;
+          finishQuiz(true);
+        }
+      }, 1000);
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const qObj = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+      const chosen = userAnswers[currentIndex];
+      const answeredCount = userAnswers.filter(v => v !== null).length;
+
+      document.getElementById("progressLabel").textContent = `سؤال ${toPersianNum(currentIndex + 1)} از ${toPersianNum(total)}`;
+      document.getElementById("answeredLabel").textContent = `پاسخ داده شده: ${toPersianNum(answeredCount)}`;
+      document.getElementById("progressFill").style.width = `${((currentIndex + 1) / total) * 100}%`;
+      document.getElementById("stageTag").textContent = qObj.stage;
+      document.getElementById("questionText").textContent = qObj.q;
+
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = "";
+      const letters = ["الف", "ب", "ج", "د"];
+
+      qObj.options.forEach((optText, idx) => {
+        const div = document.createElement("div");
+        div.className = "option";
+        if (idx === chosen) div.classList.add("selected");
+        div.innerHTML = `<div class="option-badge">${letters[idx]}</div><div>${optText}</div>`;
+        div.addEventListener("click", () => {
+          if (quizLocked) return;
+          userAnswers[currentIndex] = idx;
+          renderQuestion();
+        });
+        optionsContainer.appendChild(div);
+      });
+
+      prevBtn.disabled = currentIndex === 0;
+      if (currentIndex === total - 1) {
+        nextBtn.classList.add("hidden");
+        finishBtn.classList.remove("hidden");
+      } else {
+        nextBtn.classList.remove("hidden");
+        finishBtn.classList.add("hidden");
+      }
+    }
+
+    async function sendResultEmail(correctCount, total, pct, passed, timeExpired, wrongItems) {
+      const emailStatus = document.getElementById("emailStatus");
+      const fallbackWrap = document.getElementById("emailFallbackWrap");
+      const mailtoLink = document.getElementById("mailtoLink");
+
+      const statusText = passed ? "قبول" : "مردود (نیاز به مرور)";
+      const wrongSummary = wrongItems.length === 0
+        ? "همه سؤالات صحیح پاسخ داده شدند."
+        : wrongItems.map(item => `سؤال ${item.num}: ${item.q} (پاسخ کاربر: ${item.userAns} | پاسخ صحیح: ${item.correctAns})`).join("\n");
+
+      const plainBody = [
+        `نام شرکت‌کننده: ${studentName}`,
+        `نمره: ${correctCount} از ${total} (${pct}%)`,
+        `وضعیت: ${statusText}`,
+        `پایان با اتمام زمان: ${timeExpired ? "بله" : "خیر"}`,
+        `تاریخ: ${new Date().toLocaleString("fa-IR")}`,
+        ``,
+        `سؤالات غلط یا بی‌پاسخ:`,
+        wrongSummary
+      ].join("\n");
+
+      const subject = `نتیجه آزمون جزوه آموزشی +Ma - ${studentName}`;
+      mailtoLink.href = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            _subject: subject,
+            _template: "table",
+            _captcha: "false",
+            "نام_و_نام_خانوادگی": studentName,
+            "نمره": `${correctCount} از ${total}`,
+            "درصد": `${pct}%`,
+            "وضعیت": statusText,
+            "اتمام_زمان": timeExpired ? "بله" : "خیر",
+            "سؤالات_غلط": wrongSummary
+          })
+        });
+
+        if (res.ok) {
+          emailStatus.textContent = `نتیجه آزمون با موفقیت به ایمیل ${TARGET_EMAIL} ارسال شد.`;
+          emailStatus.classList.add("ok");
+          fallbackWrap.classList.add("hidden");
+        } else {
+          throw new Error("Send failed");
+        }
+      } catch (err) {
+        emailStatus.textContent = `ارسال خودکار به ${TARGET_EMAIL} انجام نشد (ممکن است اینترنت قطع باشد یا ایمیل در FormSubmit فعال نشده باشد). می‌توانید از دکمه زیر ارسال دستی انجام دهید.`;
+        fallbackWrap.classList.remove("hidden");
+      }
+    }
+
+    function finishQuiz(timeExpired = false) {
+      clearInterval(timerInterval);
+      quizLocked = true;
+      timerBadge.style.display = "none";
+
+      let correctCount = 0;
+      const wrongItems = [];
+
+      activeQuestions.forEach((q, i) => {
+        const chosen = userAnswers[i];
+        if (chosen === q.answer) {
+          correctCount++;
+        } else {
+          wrongItems.push({
+            num: i + 1,
+            q: q.q,
+            userAns: chosen === null ? "پاسخ داده نشده" : q.options[chosen],
+            correctAns: q.options[q.answer],
+            note: q.note
+          });
+        }
+      });
+
+      const total = activeQuestions.length;
+      const pct = Math.round((correctCount / total) * 100);
+      const passed = correctCount >= PASS_SCORE;
+
+      document.getElementById("scoreCircle").style.setProperty("--pct", pct);
+      document.getElementById("scorePercent").textContent = `${toPersianNum(pct)}٪`;
+      document.getElementById("scoreFraction").textContent = `${toPersianNum(correctCount)} از ${toPersianNum(total)}`;
+
+      const badge = document.getElementById("statusBadge");
+      const greeting = document.getElementById("resultGreeting");
+      const summary = document.getElementById("resultSummary");
+
+      if (passed) {
+        badge.textContent = "قبول (کسب حد نصاب ۱۸ از ۲۰)";
+        badge.className = "status-badge status-pass";
+        greeting.textContent = `آفرین ${studentName} عزیز!`;
+        summary.textContent = timeExpired
+          ? "زمان ۲۰ دقیقه به پایان رسید و با پاسخ‌های ثبت‌شده قبول شدید."
+          : "شما حد نصاب قبولی آزمون را با موفقیت کسب کردید.";
+      } else {
+        badge.textContent = "مردود (نیاز به حداقل ۱۸ پاسخ صحیح)";
+        badge.className = "status-badge status-fail";
+        greeting.textContent = `${studentName} عزیز، حد نصاب قبولی کسب نشد`;
+        summary.textContent = timeExpired
+          ? "زمان ۲۰ دقیقه به پایان رسید و نمره شما تا همان لحظه محاسبه شد."
+          : "لطفاً نکات آموزشی پاسخ‌های غلط را در بخش پایین مطالعه کنید.";
+      }
+
+      const reviewList = document.getElementById("reviewList");
+      reviewList.innerHTML = "";
+
+      if (wrongItems.length === 0) {
+        const okBox = document.createElement("div");
+        okBox.className = "all-correct-box";
+        okBox.textContent = "عالی! به تمام ۲۰ سؤال پاسخ صحیح دادید.";
+        reviewList.appendChild(okBox);
+      } else {
+        wrongItems.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "review-item";
+          card.innerHTML = `
+            <div class="review-q">${toPersianNum(item.num)}. ${item.q}</div>
+            <div class="review-meta">
+              <div>پاسخ شما: <strong>${item.userAns}</strong></div>
+              <div>پاسخ صحیح: <strong style="color:var(--success);">${item.correctAns}</strong></div>
+            </div>
+            <div class="note-box"><strong>نکته آموزشی:</strong> ${item.note}</div>
+          `;
+          reviewList.appendChild(card);
+        });
+      }
+
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      sendResultEmail(correctCount, total, pct, passed, timeExpired, wrongItems);
+    }
+
+    startBtn.addEventListener("click", startQuiz);
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0 && !quizLocked) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < activeQuestions.length - 1 && !quizLocked) {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
+    finishBtn.addEventListener("click", () => finishQuiz(false));
+    restartBtn.addEventListener("click", () => {
+      resultScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+      studentNameInput.value = "";
+      startBtn.disabled = true;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
